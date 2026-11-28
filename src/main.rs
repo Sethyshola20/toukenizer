@@ -1,32 +1,17 @@
-//use std::collections::HashMap;
+mod api;
+mod artifact;
+mod cli;
+mod core;
+mod decoding;
+mod encoding;
+mod training;
 
-fn main(){
-    let first = replace_pair(&[9],       (9, 9), 256);
+use cli::commands::{parse_args, run};
 
-
-    let second = replace_pair(&[9, 9, 9], (9, 9), 256);
-    println!("{first:?}");
-    println!("{second:?}");
-
-}
-
-
-
-
-fn replace_pair(ids: &[u32], pair: (u32, u32), new_id: u32) -> Vec<u32>{
-    let mut new_vector = vec![];
-    let mut fptr = 0;
-
-    while fptr < ids.len(){
-        if fptr + 1 < ids.len() && (ids[fptr], ids[fptr+1]) == pair {
-            new_vector.push(new_id);
-            fptr += 2;
-        }else{
-            new_vector.push(ids[fptr]);
-            fptr += 1;
-        }
+#[tokio::main]
+async fn main() {
+    match parse_args() {
+        Ok(cmd) => run(cmd).await,
+        Err(err) => eprintln!("{err}"),
     }
-    new_vector
 }
-
-
