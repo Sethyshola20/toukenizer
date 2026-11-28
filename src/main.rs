@@ -4,6 +4,7 @@ mod cli;
 mod core;
 mod decoding;
 mod encoding;
+mod pre_tokenizer;
 mod training;
 
 use cli::commands::{parse_args, run};

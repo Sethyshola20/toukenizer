@@ -68,6 +68,7 @@ async fn train(
     State(state): State<AppState>,
     Json(payload): Json<TrainRequest>,
 ) -> Result<Json<TrainResponse>, ApiError> {
+    let _timer = crate::core::timer::Timer::start("HTTP POST /train");
     let trainer = match payload.vocab_size {
         Some(size) => crate::training::trainer::Trainer::new(size),
         None => crate::training::trainer::Trainer::auto(payload.text.len()),
@@ -85,6 +86,7 @@ async fn encode(
     State(state): State<AppState>,
     Json(payload): Json<EncodeRequest>,
 ) -> Result<Json<EncodeResponse>, ApiError> {
+    let _timer = crate::core::timer::Timer::start("HTTP POST /encode");
     let lock = state.tokenizer.read().await;
     let ids = lock.encode(&payload.text);
     Ok(Json(EncodeResponse { ids }))
@@ -94,6 +96,7 @@ async fn decode(
     State(state): State<AppState>,
     Json(payload): Json<DecodeRequest>,
 ) -> Result<Json<DecodeResponse>, ApiError> {
+    let _timer = crate::core::timer::Timer::start("HTTP POST /decode");
     let lock = state.tokenizer.read().await;
     match lock.decode(&payload.ids) {
         Ok(text) => Ok(Json(DecodeResponse { text })),
